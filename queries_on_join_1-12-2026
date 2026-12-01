@@ -1,0 +1,54 @@
+SELECT *  FROM practice.employee order by department ,salary desc;
+
+
+##second highest salary by department
+
+select * from
+(select * ,dense_rank() over 
+          ( partition by department
+            order by salary desc) as salary_rank
+		from employee) as temp
+where salary_rank=2;
+
+
+## highest salary in department
+
+select * from
+(select * ,dense_rank() over 
+          ( partition by department
+            order by salary desc) as salary_rank
+		from employee) as temp
+where salary_rank=1;
+
+
+## top 3 salary
+select * from
+(select * ,dense_rank() over 
+          ( partition by department
+            order by salary desc) as salary_rank
+		from employee) as temp
+where salary_rank<=3;
+
+
+
+
+select * from employee e
+where salary>
+(select avg(salary) from employee  where department=e.department);
+
+
+
+SELECT name,salary
+FROM (
+    SELECT *,
+           AVG(salary) OVER (
+               PARTITION BY department
+           ) AS avg_salary
+    FROM employee
+) AS temp
+WHERE salary > avg_salary;
+
+
+
+select name,salary,abs(lag(salary) over (order by emp_id)-salary)as diff from employee;
+select name,salary,sum(salary) over (order by emp_id) as total_salary from employee;
