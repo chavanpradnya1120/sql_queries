@@ -1,0 +1,84 @@
+SELECT * FROM practice.employee1;
+use practice;
+select dept_id,count(*) as total
+from employee1 
+group by dept_id
+having total>0;
+
+select e.name,d.dep_name from employee1 e left join department1 d
+on e.dept_id=d.dept_id  ;
+select e.name,d.dep_name from employee1 e right join department1 d
+on e.dept_id=d.dept_id  ;
+
+select d.*,e.* from department1 d left join employee1 e on
+d.dept_id=e.dept_id where emp_id is null ;
+
+select e.name as employee_names,
+       m.name as manager_names
+       from employee1 e
+       left join employee m
+       on e.manager_id=m.emp_id;
+       
+
+
+select d.*,e.* from department1 d left join employee1 e on
+d.dept_id=e.dept_id where dep_name ='it' ;
+
+select e.name,m.name from employee1 e inner join employee1 m
+on e.emp_id=m.manager_id;
+
+select e.* from employee1 e
+where salary >(select avg(salary) 
+from employee1 e1 where e1.dept_id=e.dept_id);
+
+SELECT e.name, e.salary, e.dept_id,d.avg_salary
+FROM Employee1 e
+JOIN (
+    SELECT dept_id, AVG(salary) AS avg_salary
+    FROM Employee1
+    GROUP BY dept_id
+) d
+ON e.dept_id = d.dept_id
+order by dept_id;
+
+select e.*,d.avg_salary from employee1 e
+inner join (select dept_id,avg(salary) as avg_salary from employee1 group by dept_id) d
+on e.dept_id=d.dept_id
+where e.salary> d.avg_salary;
+
+select d.dep_name,sum(e.salary) from employee1 e inner join 
+department1 d on e.dept_id=d.dept_id group by d.dep_name;
+
+select * from employee1 where dept_id=(select dept_id from employee1 e where e.name='rahul');
+
+select * from employee1 where dept_id is null;
+select * from employee1 order by salary desc;
+
+select * from employee1 order by salary desc limit 1 offset 4;
+
+select max(salary) from employee1 where salary <(select max(salary) from employee1);
+
+select e.dept_id,max(e.salary)
+    from employee1 e
+    where e.salary =(select max(salary) from employee1 e1 where e1.dept_id=e.dept_id)
+    group by e.dept_id;
+    
+select e.dept_id,max(e.salary)
+    from employee1 e
+    
+    group by e.dept_id;
+    
+select e.dept_id ,count(e.name) as total from employee1 e group by e.dept_id having total>1 ;
+
+select * from employee1 where dept_id in (select dept_id from employee1 group by dept_id having count(*)=2 );
+
+select * from employee1 where salary < any(select salary from employee1 where dept_id=101) and dept_id<>101;
+
+select dept_id,count(name) as total from employee1
+group by dept_id having total>=1;
+
+select dept_id,dep_name from department1 d where dept_id in (select dept_id from employee1);
+
+    
+    
+
